@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معهد دار النجاح | الروابط الرسمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.09);
+            --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(234, 88, 12, 0.12) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+            overflow-x: hidden;
+        }
+
+        /* شاشة الترحيب عند الدخول */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at center, rgba(245, 158, 11, 0.15) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .splash-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-logo {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f59e0b;
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.45);
+            margin-bottom: 18px;
+            animation: pulseZoom 1.2s ease-out;
+            background-color: #0b0f19;
+        }
+
+        .splash-title {
+            font-size: 30px;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+            animation: fadeUp 0.8s ease-out;
+        }
+
+        .splash-welcome {
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            animation: fadeUp 1s ease-out;
+        }
+
+        /* شريط التحميل بدون أرقام */
+        .loader-bar-wrapper {
+            width: 220px;
+            max-width: 75vw;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            animation: fadeUp 1.1s ease-out;
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--gold-gradient);
+            border-radius: 999px;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+            animation: loadProgress 1.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            55% { width: 72%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulseZoom {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeUp {
+            0% { transform: translateY(15px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 35px 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        .brand-logo-wrapper {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            padding: 3px;
+            background: var(--gold-gradient);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .brand-logo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #0b0f19;
+        }
+
+        .brand-title {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .brand-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .section-label {
+            text-align: right;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin: 6px 4px 2px;
+            letter-spacing: 0.3px;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-align: right;
+        }
+
+        .btn-text-group {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+        }
+
+        .btn-sub {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            direction: ltr;
+            text-align: right;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .phone-call .icon-box { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+        .phone-call:hover { border-color: #f59e0b; }
+
+        .wa-direct .icon-box { background: rgba(37, 211, 102, 0.15); color: #25d366; }
+        .wa-direct:hover { border-color: #25d366; }
+
+        .insta .icon-box { background: rgba(225, 48, 108, 0.15); color: #e1306c; }
+        .insta:hover { border-color: #e1306c; }
+
+        .fb .icon-box { background: rgba(24, 119, 242, 0.15); color: #1877f2; }
+        .fb:hover { border-color: #1877f2; }
+
+        .maps .icon-box { background: rgba(234, 67, 53, 0.15); color: #ea4335; }
+        .maps:hover { border-color: #ea4335; }
+
+        .arrow-icon {
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .link-btn:hover .arrow-icon {
+            transform: translateX(-4px);
+            color: #fff;
+        }
+
+        .footer {
+            margin-top: 26px;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الترحيب مع شريط التحميل -->
+    <div class="splash-screen" id="splashScreen">
+        <img src="dar.jpg" alt="شعار معهد دار النجاح" class="splash-logo">
+        <div class="splash-title">معهد دار النجاح</div>
+        <div class="splash-welcome">أهلاً وسهلاً بكم في منصتنا الرسمية</div>
+        <div class="loader-bar-wrapper" aria-hidden="true">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <div class="brand-logo-wrapper">
+            <img src="dar.jpg" alt="شعار معهد دار النجاح" class="brand-logo-img">
+        </div>
+        <h1 class="brand-title">معهد دار النجاح</h1>
+        <p class="brand-subtitle">المنصة الرسمية وروابط التواصل</p>
+
+        <div class="links-list">
+            <div class="section-label">التواصل المباشر والاتصال</div>
+
+            <!-- اتصال موبايل (على الشبكة / الوحدات) -->
+            <a href="tel:0958889850" class="link-btn phone-call">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fas fa-mobile-screen-button"></i></div>
+                    <div class="btn-text-group">
+                        <span>اتصال عبر الموبايل</span>
+                        <span class="btn-sub">0958889850</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- واتساب الموبايل مع رسالة محترمة -->
+            <a href="https://wa.me/963958889850?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D8%A8%D8%B1%D9%83%D8%A7%D8%AA%D9%87%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%B9%D9%87%D8%AF%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D9%86%D8%AC%D8%A7%D8%AD%D8%8C%20%D9%8A%D8%B1%D8%AC%D9%89%20%D8%A7%D9%84%D8%AA%D9%83%D8%B1%D9%85%20%D8%A8%D8%A7%D9%84%D8%B1%D8%AF%20%D9%88%D8%B4%D9%83%D8%B1%D8%A7%D9%8B%20%D8%AC%D8%B2%D9%8A%D9%84%D8%A7%D9%8B." target="_blank" rel="noopener noreferrer" class="link-btn wa-direct">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
+                    <div class="btn-text-group">
+                        <span>تواصل عبر واتساب</span>
+                        <span class="btn-sub">0958889850</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- هاتف أرضي 1 -->
+            <a href="tel:0118889850" class="link-btn phone-call">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fas fa-phone"></i></div>
+                    <div class="btn-text-group">
+                        <span>هاتف أرضي</span>
+                        <span class="btn-sub">0118889850</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- هاتف أرضي 2 -->
+            <a href="tel:0118889851" class="link-btn phone-call">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fas fa-phone"></i></div>
+                    <div class="btn-text-group">
+                        <span>هاتف أرضي</span>
+                        <span class="btn-sub">0118889851</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <div class="section-label">المنصات والموقع</div>
+
+            <!-- فيسبوك -->
+            <a href="https://www.facebook.com/share/1CaDXFvAUz/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="link-btn fb">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
+                    <span>صفحة الفيسبوك</span>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- إنستغرام -->
+            <a href="https://www.instagram.com/daralnajah3?knvt=OXc5YWMzZ2szdmoy" target="_blank" rel="noopener noreferrer" class="link-btn insta">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-instagram"></i></div>
+                    <span>حساب الإنستغرام</span>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- موقع المعهد على الخريطة -->
+            <a href="https://maps.app.goo.gl/m1n2Ry1xAdyaoT5H7" target="_blank" rel="noopener noreferrer" class="link-btn maps">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                    <span>موقع المعهد على الخريطة</span>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+        </div>
+
+        <div class="footer">
+            جميع الحقوق محفوظة © معهد دار النجاح
+        </div>
+    </div>
+
+    <script>
+        // إخفاء شاشة الترحيب بسلاسة بعد انتهاء شريط التحميل
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splashScreen');
+                if (splash) {
+                    splash.classList.add('hide');
+                }
+            }, 2150);
+        });
+    </script>
+
+</body>
+</html>
